@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#14532d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=4711e2c8a5">
+<link rel="stylesheet" href="estilo.css?v=d01a64ce5e">
 </head>
 <body>
 <header class="topo">
@@ -38,6 +38,7 @@
   <button data-aba="cidades">Cidades e estados</button>
   <button data-aba="online">Quem está online</button>
   <button data-aba="comece">Comece aqui</button>
+  <button data-aba="guias">Guias</button>
   <button data-aba="sobre">Sobre o projeto</button>
   <button data-aba="comunidade">Comunidade</button>
   <button data-aba="contato">Fale conosco</button>
@@ -193,6 +194,11 @@
   <section id="aba-comece" class="aba guia">
     <h2>Comece aqui: monte o seu nó</h2>
     <p class="nota">Guia em português para quem nunca montou um nó. Baseado no fórum <a href="https://www.meshbrasil.org/" target="_blank" rel="noopener">meshbrasil.org</a> e na documentação oficial. Os detalhes mudam com o tempo: sempre confira as fontes.</p>
+    <div class="caixa">
+      <h3>Configurações, dicas e manuais</h3>
+      <p>Depois de montar o nó, use a aba <a href="#guias" data-vai="guias">Guias</a> para ver o super manual passo a passo: o que comprar, gravar o firmware, instalar o aplicativo, configurar o rádio (região <code>ANZ</code>), enviar a primeira mensagem, entender o MQTT, cuidar da privacidade e falar com a malha.</p>
+      <p class="cta"><a class="botao" href="#guias" data-vai="guias">Abrir o super manual</a></p>
+    </div>
 
     <h3>1. O que é, em linguagem simples</h3>
     <p>LoRa é uma tecnologia de rádio de baixo consumo e longo alcance. Numa rede <em>mesh</em> (malha), cada rádio pequeno, o <strong>nó</strong>, recebe mensagens e as repassa para os vizinhos. Assim a mensagem pode atravessar vários nós até chegar ao destino, sem internet e sem sinal de celular.</p>
@@ -217,18 +223,19 @@
     <ol>
       <li>Grave o firmware pelo <a href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher oficial</a>, num navegador Chrome ou Edge, escolhendo o modelo exato da placa e a versão estável.</li>
       <li>Instale o <a href="https://meshtastic.org/downloads/" target="_blank" rel="noopener">aplicativo oficial</a> e pareie por Bluetooth (o PIN costuma aparecer na tela da placa).</li>
-      <li><strong>Defina a região</strong>: sem região o rádio não transmite. Veja o quadro abaixo.</li>
+      <li><strong>Defina a região <code>ANZ</code></strong>: sem região o rádio não transmite. Veja o quadro abaixo.</li>
       <li>Deixe o preset padrão (<code>LONG_FAST</code>) e o canal primário padrão para encontrar a malha local. Canais privados só depois de entender o básico.</li>
       <li>Dê um nome curto e identificável ao nó e mantenha o papel <strong>Client</strong>.</li>
       <li>No celular, libere as permissões de localização e de dispositivos próximos, e ignore a otimização de bateria para o app.</li>
     </ol>
+    <p>O passo a passo detalhado, com os nomes oficiais dos menus no Android e no iPhone, está em <a href="#guia-primeira" data-vai="guias">Primeira configuração do rádio</a>, e o <a href="#guias" data-vai="guias">super manual</a> completo cobre também firmware, Bluetooth, primeira mensagem, <a href="#guia-mqtt" data-vai="guias">MQTT</a> e privacidade.</p>
     <p><strong>MeshCore:</strong> o fórum meshbrasil.org tem um tutorial de Heltec com MeshCore. Segundo ele, o FAQ oficial do MeshCore traz exemplos para Europa, Oceania e EUA, mas não lista uma configuração para o Brasil: use só depois de combinar os parâmetros de rádio com a comunidade local.</p>
     <p id="mc-dados" class="nota"></p>
 
     <div class="aviso" id="regiao-caixa">
-      <h3>Região de rádio: em confirmação com a comunidade</h3>
-      <p>Ainda estamos confirmando com a comunidade qual configuração de região é a mais usada em Goiás. <strong>Por enquanto, este site não indica qual região usar.</strong> Rádios em regiões diferentes não se enxergam.</p>
-      <p><strong>Antes de gravar a região, pergunte no grupo da sua cidade ou estado</strong> e confira as regras da Anatel (faixa, potência, homologação). Quando houver confirmação, esta seção será atualizada.</p>
+      <h3>Região de rádio: use ANZ (915 a 928 MHz)</h3>
+      <p>Para a Malha do Cerrado, <strong>use a região <code>ANZ</code></strong> (915,0 a 928,0 MHz). Ela casa com as placas de 915 MHz e com o que a comunidade usa. A <a href="https://meshtastic.org/docs/configuration/region-by-country/" target="_blank" rel="noopener">tabela oficial do Meshtastic</a> lista o Brasil como <code>ANZ</code> ou <code>BR_902</code>. A <code>BR_902</code> (902,0 a 907,5 MHz) também existe, mas <strong>rádios em regiões diferentes não se enxergam</strong>.</p>
+      <p><strong>Atenção às regras da Anatel:</strong> use somente a faixa de 915 MHz, equipamento homologado e a potência permitida. Em caso de dúvida, pergunte no grupo da sua cidade ou estado antes de gravar a região.</p>
       <p id="regiao-dados" class="nota"></p>
     </div>
 
@@ -254,11 +261,708 @@
 
     <h3>Links úteis</h3>
     <ul>
+      <li><a href="#guias" data-vai="guias">Guias: super manual</a> (do zero à primeira mensagem, MQTT, privacidade, problemas, glossário e canal da malha)</li>
       <li><a href="https://www.meshbrasil.org/" target="_blank" rel="noopener">Fórum Mesh Brasil</a> (tutoriais de Heltec com Meshtastic e com MeshCore, solar, caixa estanque, MQTT, linha de visada)</li>
       <li><a href="https://meshtastic.org/docs/" target="_blank" rel="noopener">Documentação oficial do Meshtastic</a></li>
       <li><a href="https://map.meshcore.io" target="_blank" rel="noopener">Mapa oficial do MeshCore</a></li>
     </ul>
     <div class="cta"><a class="botao" href="#comunidade" data-vai="comunidade">Dúvidas? Entre na comunidade</a> <a class="botao zap-btn btn-zap" href="https://chat.whatsapp.com/FRJ0KVLOJRkB5XQo6YUfBx" target="_blank" rel="noopener noreferrer">Entrar no grupo do WhatsApp</a></div>
+  </section>
+
+
+    <section id="aba-guias" class="aba guia">
+    <h2>Super manual: do zero até a primeira mensagem</h2>
+    <p>Este manual é para quem nunca mexeu com rádio LoRa. Cada passo é curto, em português, com os caminhos do <strong>iPhone</strong> e do <strong>Android</strong> quando a tela é diferente. Os nomes dos menus seguem a <a href="https://meshtastic.org/docs/" target="_blank" rel="noopener">documentação oficial do Meshtastic</a>, que está em inglês. Por isso os nomes aparecem em inglês, em destaque, do jeito que estão no aplicativo. Se o seu aplicativo estiver em português, procure o termo parecido.</p>
+    <p class="nota">Este é um material de apoio e não substitui o guia <a href="#comece" data-vai="comece">Comece aqui</a> nem as regras da Anatel. O aplicativo muda com o tempo: confira sempre as fontes oficiais.</p>
+
+    <div class="resumo-passos">
+      <h3>O caminho inteiro em 10 passos</h3>
+      <ol>
+        <li><a href="#guia-o-que-e" data-vai="guias">Entender o que é LoRa e malha</a></li>
+        <li><a href="#guia-comprar" data-vai="guias">Comprar a placa certa (915 MHz) e a antena</a></li>
+        <li><a href="#guia-firmware" data-vai="guias">Gravar o firmware</a></li>
+        <li><a href="#guia-app" data-vai="guias">Instalar o aplicativo</a></li>
+        <li><a href="#guia-parear" data-vai="guias">Parear pelo Bluetooth</a></li>
+        <li><a href="#guia-primeira" data-vai="guias">Primeira configuração (região ANZ, LONG_FAST, nome, CLIENT, GPS)</a></li>
+        <li><a href="#guia-mensagem" data-vai="guias">Enviar a primeira mensagem</a></li>
+        <li><a href="#guia-canais" data-vai="guias">Entrar no canal público</a></li>
+        <li><a href="#guia-mqtt" data-vai="guias">MQTT (opcional)</a></li>
+        <li><a href="#guia-privacidade" data-vai="guias">Cuidar da privacidade</a></li>
+      </ol>
+    </div>
+
+    <nav class="guia-indice" aria-label="Índice do manual">
+      <a href="#guia-o-que-e" data-vai="guias">1. O que é</a>
+      <a href="#guia-comprar" data-vai="guias">2. O que comprar</a>
+      <a href="#guia-firmware" data-vai="guias">3. Firmware</a>
+      <a href="#guia-app" data-vai="guias">4. Aplicativo</a>
+      <a href="#guia-parear" data-vai="guias">5. Bluetooth</a>
+      <a href="#guia-primeira" data-vai="guias">6. Primeira configuração</a>
+      <a href="#guia-mensagem" data-vai="guias">7. Primeira mensagem</a>
+      <a href="#guia-canais" data-vai="guias">8. Canais públicos</a>
+      <a href="#guia-mqtt" data-vai="guias">9. MQTT</a>
+      <a href="#guia-privacidade" data-vai="guias">10. Privacidade</a>
+      <a href="#guia-dicas" data-vai="guias">11. Antena e local</a>
+      <a href="#guia-problemas" data-vai="guias">12. Problemas</a>
+      <a href="#guia-glossario" data-vai="guias">13. Glossário</a>
+      <a href="#guia-faq" data-vai="guias">14. Perguntas</a>
+      <a href="#guia-fale" data-vai="guias">15. Fale com a malha</a>
+    </nav>
+
+    <article id="guia-o-que-e" class="guia-bloco">
+      <h3>1. O que é LoRa e malha, em 1 minuto</h3>
+      <p><strong>LoRa</strong> é uma tecnologia de rádio de baixo consumo e longo alcance. Cada rádio pequeno se chama <strong>nó</strong>. Numa <strong>malha</strong> (mesh), cada nó recebe mensagens e repassa para os vizinhos. Assim a mensagem pode atravessar vários nós até chegar ao destino, sem internet e sem sinal de celular.</p>
+      <ul>
+        <li><strong>Serve para:</strong> texto curto, posição (se você quiser) e status.</li>
+        <li><strong>Não serve para:</strong> voz, fotos ou arquivos grandes.</li>
+        <li><strong>Alcance:</strong> depende de relevo, altura da antena e obstáculos. Ninguém consegue prometer distância.</li>
+        <li><strong>Emergência:</strong> não substitui os canais oficiais: 190, 192, 193 e Defesa Civil 199.</li>
+      </ul>
+      <h4>Meshtastic ou MeshCore?</h4>
+      <p>São dois firmwares abertos que rodam em rádios parecidos, e as duas redes <strong>não conversam entre si</strong>. Este manual é do <strong>Meshtastic</strong>. Veja no <a href="#mapa" data-vai="mapa">mapa</a> qual rede existe perto de você: um nó sozinho não forma malha.</p>
+      <h4>A regra de ouro</h4>
+      <p>Dois rádios só se escutam quando têm <strong>a mesma região</strong>, <strong>o mesmo preset</strong> e <strong>o mesmo canal</strong> (nome e chave). Se um dos três for diferente, não existe ligação, nem a 1 metro de distância. Este manual repete isso nos passos, porque é a causa número 1 de “não acho ninguém”.</p>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/getting-started/" target="_blank" rel="noopener">Getting Started</a>, <a href="https://meshtastic.org/docs/getting-started/joining-your-local-mesh/" target="_blank" rel="noopener">Joining your local mesh</a> e o guia <a href="#comece" data-vai="comece">Comece aqui</a> deste site.</p>
+    </article>
+
+    <article id="guia-comprar" class="guia-bloco">
+      <h3>2. O que comprar</h3>
+      <p>Lista de compras para começar. Este site não indica lojas nem recebe comissão: pesquise preços e vendedores por conta própria.</p>
+      <ul class="lista-check">
+        <li><strong>Uma placa LoRa na versão 915 MHz.</strong> Placas de 868 ou 433 MHz “não servem bem para o Brasil” (segundo o fórum meshbrasil.org). Confira o <strong>modelo e a revisão exatos</strong> antes de gravar o firmware: existem placas com nome parecido e versões diferentes.</li>
+        <li><strong>Uma antena na mesma faixa (915 MHz).</strong> Confira também se o conector e a impedância combinam com a placa. A página oficial de antenas lista estas perguntas: qual frequência, como vai transportar o rádio, se quer sinal em todas as direções, se a placa tem a potência, a impedância e o conector certos, e quão perto a antena fica do rádio.</li>
+        <li><strong>Um cabo USB que transmita dados.</strong> Cabo só de carga é a causa mais comum de “o computador não reconhece a placa”.</li>
+        <li><strong>Bateria ou fonte de energia.</strong> Para nó fixo, meça o consumo real, deixe folga para dias nublados se for solar, e use um controlador de carga adequado ao tipo de bateria. Lítio carregado de forma errada é risco de incêndio.</li>
+        <li><strong>Uma caixa.</strong> Para uso ao ar livre, caixa estanque. Para uso no dia a dia, uma capinha que não cubra a antena.</li>
+      </ul>
+      <div class="aviso">
+        <h4>Nunca ligue a placa sem antena</h4>
+        <p>A documentação oficial é direta: ligar o rádio sem antena pode danificar o chip de rádio. Encaixe a antena <em>antes</em> de ligar o cabo.</p>
+      </div>
+      <h4>Qual placa?</h4>
+      <p>A documentação oficial mantém uma lista de placas suportadas, separadas pelo chip: <strong>ESP32</strong> (tem Wi-Fi e Bluetooth, consome mais), <strong>nRF52</strong> (consome menos), <strong>RP2040/RP2350</strong> e <strong>STM32</strong>. O chip decide <em>como</em> se grava o firmware (próximo passo). Veja a <a href="https://meshtastic.org/docs/hardware/devices/" target="_blank" rel="noopener">lista oficial de dispositivos</a> e o <a href="#mapa" data-vai="mapa">mapa</a> para ver o que a comunidade já usa.</p>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/getting-started/" target="_blank" rel="noopener">Getting Started</a>, <a href="https://meshtastic.org/docs/hardware/antennas/lora-antenna/" target="_blank" rel="noopener">Antenas LoRa</a> e o guia <a href="#comece" data-vai="comece">Comece aqui</a>. Não verificamos preço, loja nem disponibilidade de nenhum modelo.</p>
+    </article>
+
+    <article id="guia-firmware" class="guia-bloco">
+      <h3>3. Gravar o firmware (instalar o programa do rádio)</h3>
+      <p>O <strong>firmware</strong> é o programa que faz a placa virar um nó Meshtastic. Quase sempre se grava uma vez e depois só em atualizações.</p>
+      <ol class="passos">
+        <li><strong>Encaixe a antena.</strong> Sem antena, não ligue.</li>
+        <li><strong>Teste o cabo.</strong> A documentação oficial sugere ligar o cabo em outro aparelho, como um celular, e tentar copiar um arquivo. Se copiar, o cabo transmite dados.</li>
+        <li><strong>Drivers.</strong> Placas ESP32 podem precisar de driver serial no computador. Placas nRF52, RP2040 e RP2350 normalmente não precisam, porque usam o gravador UF2 e aparecem como um pendrive. Veja as <a href="https://meshtastic.org/docs/getting-started/serial-drivers/" target="_blank" rel="noopener">páginas oficiais de drivers</a>.</li>
+        <li><strong>Abra o <a href="https://flasher.meshtastic.org" target="_blank" rel="noopener">flasher oficial</a></strong> no navegador <strong>Chrome ou Edge</strong> (a documentação diz que ele exige um destes). Use um computador.</li>
+        <li><strong>Ligue a placa pelo cabo</strong> e siga as instruções da página. Escolha o <strong>modelo exato</strong> da placa e a <strong>versão estável</strong>.</li>
+        <li><strong>Placa nRF52, RP2040 ou RP2350?</strong> O caminho é outro: <a href="https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/" target="_blank" rel="noopener">gravação UF2 (arrastar e soltar)</a>, descrita na documentação oficial.</li>
+        <li>Quando terminar, o rádio liga sozinho. Siga para o <a href="#guia-app" data-vai="guias">aplicativo</a>.</li>
+      </ol>
+      <p>Depois de uma gravação nova, se o Bluetooth não conectar, a FAQ oficial manda <strong>esquecer o dispositivo</strong> nas configurações de Bluetooth do celular e parear de novo. É uma medida de segurança do sistema do celular.</p>
+      <p class="nota">Para atualizar o firmware depois, veja a <a href="https://meshtastic.org/docs/software/android/user/firmware/" target="_blank" rel="noopener">página oficial de firmware do aplicativo Android</a> ou repita a gravação pelo flasher. Fontes: <a href="https://meshtastic.org/docs/getting-started/flashing-firmware/esp32/web-flasher/" target="_blank" rel="noopener">Web Flasher</a>, <a href="https://meshtastic.org/docs/faq/" target="_blank" rel="noopener">FAQ</a>. Não conseguimos confirmar se o flasher funciona no navegador de um celular.</p>
+    </article>
+
+    <article id="guia-app" class="guia-bloco">
+      <h3>4. Instalar o aplicativo</h3>
+      <p>Baixe sempre o aplicativo pela página oficial de downloads: <a href="https://meshtastic.org/downloads/" target="_blank" rel="noopener">meshtastic.org/downloads</a>. Ela leva à loja do seu sistema.</p>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Instale o aplicativo Meshtastic. A documentação diz que ele aceita as duas últimas versões principais do iOS.</li>
+            <li>Ao abrir pela primeira vez, uma apresentação guiada pede permissões, na ordem: <code>Bluetooth</code> (obrigatória para achar o rádio), <code>Local Network</code>, <code>Notifications</code>, <code>Location</code> (opcional) e <code>Siri &amp; Shortcuts</code> (opcional). Cada tela explica para que serve, e tudo pode ser mudado depois nos Ajustes do iOS.</li>
+            <li>Toque em <code>Continue</code> em cada tela.</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Instale o aplicativo Meshtastic. A FAQ oficial informa que o mínimo é o Android 8.</li>
+            <li>Na primeira abertura, toque em <code>Get started</code>. O aplicativo pede permissões.</li>
+            <li><strong>Bluetooth:</strong> no Android 12 ou mais novo, aparece uma única pergunta, <code>Nearby devices</code>. Aceite: ela cobre procurar e conectar.</li>
+            <li><strong>Localização:</strong> opcional. Para compartilhar posição com a malha, escolha <code>Precise</code> e “enquanto usa o app”. Recusar não impede o Bluetooth no Android 12 ou mais novo.</li>
+            <li><strong>Notificações:</strong> aceite, para ver mensagens que chegam.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/software/apple/user/getting-started/" target="_blank" rel="noopener">Apple: Getting Started</a>, <a href="https://meshtastic.org/docs/software/android/user/onboarding/" target="_blank" rel="noopener">Android: Getting Started</a>, <a href="https://meshtastic.org/docs/faq/" target="_blank" rel="noopener">FAQ</a>.</p>
+    </article>
+
+    <article id="guia-parear" class="guia-bloco">
+      <h3>5. Parear pelo Bluetooth</h3>
+      <p>Deixe o rádio ligado, com a antena, a menos de 10 metros do celular (a documentação do iPhone cita cerca de 10 metros no primeiro pareamento).</p>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Ligue o rádio.</li>
+            <li>Abra o aplicativo e toque em <code>Connect</code> (o ícone de antena na barra de abas).</li>
+            <li>O rádio deve aparecer na lista de dispositivos próximos em poucos segundos.</li>
+            <li>Toque no nome do rádio.</li>
+            <li>O indicador de conexão fica <strong>verde</strong> quando o rádio está pareado e conversando com o aplicativo.</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Ligue o rádio. A maioria dos nós aceita pareamento assim que liga, sem modo especial. Rádios com tela colorida de toque saem de fábrica com o Bluetooth desligado: ligue pelo menu da própria tela.</li>
+            <li>Abra o aplicativo e vá na aba <code>Connect</code>.</li>
+            <li>Toque em <code>Scan for Bluetooth devices</code>.</li>
+            <li>Selecione o seu rádio na lista.</li>
+            <li>O Android pede para parear. Se o rádio tem tela, ele mostra um PIN de seis dígitos: digite no aviso. Se o rádio <strong>não</strong> tem tela, o PIN é <code>123456</code>.</li>
+          </ol>
+        </div>
+      </div>
+      <h4>Se o rádio não aparece</h4>
+      <ul>
+        <li>Desligue e ligue o Bluetooth do celular.</li>
+        <li>Veja se o rádio já não está conectado a <strong>outro celular</strong>, ou fora de alcance.</li>
+        <li>Android 11 ou mais antigo: o sistema também exige a <strong>localização do aparelho ligada</strong> para a busca de Bluetooth funcionar.</li>
+        <li>Depois de gravar firmware novo: esqueça o rádio nos ajustes de Bluetooth do celular e pareie de novo.</li>
+      </ul>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/software/apple/user/getting-started/" target="_blank" rel="noopener">Apple: Getting Started</a>, <a href="https://meshtastic.org/docs/software/apple/user/bluetooth/" target="_blank" rel="noopener">Apple: Bluetooth</a>, <a href="https://meshtastic.org/docs/software/android/user/connections/" target="_blank" rel="noopener">Android: Connections</a>. Se o iOS pedir um PIN, não encontramos na documentação oficial o texto exato desse passo no iPhone: siga o que aparecer na tela do rádio ou do celular.</p>
+    </article>
+
+    <article id="guia-primeira" class="guia-bloco">
+      <h3>6. Primeira configuração do rádio</h3>
+      <p>Com o rádio pareado, ajuste cinco coisas, nesta ordem. Os valores que este manual recomenda para a Malha do Cerrado ficam em destaque.</p>
+      <div class="valor-lista">
+        <article class="valor"><h5>1. Região</h5><p class="valor-dado"><code>ANZ</code> <span class="selo-ok">Definido</span></p><p>915,0 a 928,0 MHz.</p></article>
+        <article class="valor"><h5>2. Preset</h5><p class="valor-dado"><code>LONG_FAST</code> <span class="selo-ok">Padrão</span></p><p>No Android aparece como <code>Long Range - Fast</code>.</p></article>
+        <article class="valor"><h5>3. Nome</h5><p class="valor-dado">Curto, sem dados pessoais</p><p>Nome longo e nome curto (até 4 letras).</p></article>
+        <article class="valor"><h5>4. Papel</h5><p class="valor-dado"><code>CLIENT</code> <span class="selo-ok">Padrão</span></p><p>Uso do dia a dia.</p></article>
+        <article class="valor"><h5>5. GPS</h5><p class="valor-dado"><code>Not Present</code> se a placa não tem GPS</p><p>Ou <code>Enabled</code>, se tem e você quer usar.</p></article>
+      </div>
+
+      <h4>Passo 1: Região de rádio <code>ANZ</code> (obrigatória)</h4>
+      <p>Sem região, o rádio não transmite: enquanto estiver em <code>UNSET</code>, a tela do nó mostra um aviso. Para a Malha do Cerrado, <strong>use <code>ANZ</code></strong> (Australia &amp; New Zealand, 915,0 a 928,0 MHz). É a região que casa com as placas de 915 MHz e com o que a comunidade usa.</p>
+      <p>A <a href="https://meshtastic.org/docs/configuration/region-by-country/" target="_blank" rel="noopener">tabela oficial de regiões por país</a> lista o Brasil como <code>ANZ</code> ou <code>BR_902</code>. A <code>BR_902</code> (902,0 a 907,5 MHz) também existe para o Brasil, mas <strong>rádios em regiões diferentes não se enxergam</strong>. Se você escolher <code>BR_902</code> sozinho, não vai falar com a malha que usa <code>ANZ</code>. Na documentação oficial não existe uma região chamada “BR 915”.</p>
+      <div class="aviso">
+        <h4>Atenção às regras da Anatel</h4>
+        <p>Use somente frequências, potência e equipamentos que a Anatel permite no Brasil (faixa de 915 MHz, homologação e potência). Este manual não substitui a regulamentação. Confira sempre a norma atual.</p>
+      </div>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Na primeira conexão de um rádio sem região, o aplicativo abre o assistente <code>Set Up Radio</code>. Depois, ele fica no alto de <code>Settings → Radio Configuration</code> e abre de novo quando você quiser.</li>
+            <li>Na página <code>Region</code>, o aplicativo já vem marcado com a região do <strong>seu celular</strong>. Confira e troque para <code>ANZ</code> se for outra.</li>
+            <li>Siga para as páginas do preset e do nome, descritas abaixo. A última página mostra um resumo do que o rádio ficou usando.</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Com o rádio conectado, toque em <code>SET YOUR REGION</code> no cartão do aparelho, ou vá em <code>Settings &gt; LoRa</code>.</li>
+            <li>Escolha <code>ANZ</code>.</li>
+            <li>Toque em <code>Send</code>. O rádio pode reiniciar por alguns instantes.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h4>Passo 2: Preset <code>LONG_FAST</code></h4>
+      <p>O preset é o equilíbrio entre alcance e velocidade. Todos da malha precisam do mesmo. O padrão oficial é <code>LONG_FAST</code>: deixe assim. No iPhone, é a página <code>Preset</code> do assistente. No Android, fica em <code>Settings &gt; LoRa</code>, no cartão de opções, onde a lista usa nomes por extenso, como <code>Long Range - Fast</code>.</p>
+      <p>Se você receber mensagens trocadas ou nenhum nó aparecer mesmo com região e canal certos, o preset é o primeiro suspeito.</p>
+
+      <h4>Passo 3: Nome do nó</h4>
+      <p>O nome é o que os outros veem. Use algo curto e reconhecível, <strong>sem endereço, telefone ou dados pessoais</strong>.</p>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Na página <code>Name</code> do <code>Set Up Radio</code>, preencha o nome longo e o nome curto (até 4 caracteres, ou um emoji).</li>
+            <li>No firmware 2.8, existe também um <code>Status</code> opcional, um recadinho que aparece na lista de nós. Pode deixar em branco.</li>
+            <li>Você pode pular essa página e ajustar depois em <code>Settings → User</code>.</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Vá em <code>Settings → User</code>.</li>
+            <li>Preencha <code>Long Name</code> (no firmware 2.8, até 24 bytes) e <code>Short Name</code> (até 4 caracteres).</li>
+            <li>Toque em <code>Save</code>. Esta tela não pede reinício.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h4>Passo 4: Papel (Device Role) <code>CLIENT</code></h4>
+      <p>O papel descreve como o nó se comporta. Para o dia a dia, deixe <code>CLIENT</code>, que é o padrão (no Android o rótulo é <code>Client</code>).</p>
+      <ul>
+        <li><code>CLIENT</code>: uso geral, com o aplicativo.</li>
+        <li><code>CLIENT_MUTE</code> / <code>Client Mute</code>: participa, mas não reencaminha pacotes dos outros.</li>
+        <li><code>ROUTER</code> e <code>REPEATER</code>: infraestrutura para ponto alto, combinada com a comunidade. <strong>Não escolha para “ganhar alcance”</strong>: muitos repetidores no mesmo lugar pioram a malha.</li>
+      </ul>
+      <p>Onde fica: no Android, <code>Settings → Device configuration → Device</code>. No iPhone, a documentação de referência indica <code>Settings &gt; Device Configuration &gt; Device</code>.</p>
+
+      <h4>Passo 5: GPS</h4>
+      <p>O campo oficial é <code>GPS Mode</code>, com três valores: <code>Enabled</code>, <code>Disabled</code> e <code>Not Present</code>.</p>
+      <ul>
+        <li><code>Enabled</code>: o GPS da placa fica ligado e tenta obter posição.</li>
+        <li><code>Disabled</code>: o GPS é desligado para economizar energia.</li>
+        <li><code>Not Present</code>: use quando a placa <strong>não tem GPS</strong>. Assim o rádio não fica tentando achar um módulo que não existe.</li>
+      </ul>
+      <p>O modo GPS fica oculto enquanto <code>Fixed Position</code> estiver ligado. Posição fixa é uma escolha consciente: o nó passa a anunciar um ponto gravado. Pense bem antes de usar em casa, e leia a seção de <a href="#guia-privacidade" data-vai="guias">privacidade</a>. Onde fica: no Android, <code>Settings → Device configuration → Position</code>. No iPhone, <code>Settings &gt; Device Configuration &gt; Position</code>.</p>
+      <p class="nota">O texto do aplicativo em português para <code>Not Present</code> (se for “Não presente”) não foi confirmado em uma tela oficial em português: o nome documentado é <code>Not Present</code>.</p>
+
+      <h4>Pronto. O que não mexer por enquanto</h4>
+      <ul>
+        <li><strong>Hop Limit</strong> (saltos): deixe no padrão, <code>3</code>. A documentação oficial desaconselha aumentar.</li>
+        <li><strong>Nome do canal primário</strong>: deixe como está (veja a seção <a href="#guia-canais" data-vai="guias">Canais públicos</a>).</li>
+        <li><strong>Papel Router/Repeater</strong>, <strong>Fixed Position</strong> e <strong>Map Reporting</strong>: só depois de ler este manual e combinar com a comunidade.</li>
+      </ul>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/getting-started/initial-config/" target="_blank" rel="noopener">Initial Configuration</a>, <a href="https://meshtastic.org/docs/software/apple/user/getting-started/" target="_blank" rel="noopener">Apple: Getting Started</a>, <a href="https://meshtastic.org/docs/configuration/radio/lora/" target="_blank" rel="noopener">LoRa Configuration</a>, <a href="https://meshtastic.org/docs/configuration/region-by-country/" target="_blank" rel="noopener">LoRa Region by Country</a>, <a href="https://meshtastic.org/docs/configuration/radio/device/" target="_blank" rel="noopener">Device Configuration</a>, <a href="https://meshtastic.org/docs/configuration/radio/position/" target="_blank" rel="noopener">Position Configuration</a>, <a href="https://meshtastic.org/docs/software/android/user/settings-radio-user/" target="_blank" rel="noopener">Android: Radio &amp; User</a>, <a href="https://meshtastic.org/docs/configuration/tips/" target="_blank" rel="noopener">Configuration Tips</a>. Consultadas em 3 de dezembro de 2026. Não conferimos a regulamentação da Anatel.</p>
+    </article>
+
+    <article id="guia-mensagem" class="guia-bloco">
+      <h3>7. Enviar a primeira mensagem</h3>
+      <p><strong>Antes de tudo:</strong> mensagem só tem para quem ouvir. Se não houver nenhum outro nó ao alcance do seu rádio, você não verá resposta. Consulte o <a href="#mapa" data-vai="mapa">mapa</a> ou teste com um segundo rádio a poucos metros, com a mesma região, o mesmo preset e o mesmo canal.</p>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Abra a aba <code>Messages</code>.</li>
+            <li>Escolha o canal primário.</li>
+            <li>Escreva um texto curto e envie.</li>
+            <li>Abaixo da mensagem aparece o estado: <code>Waiting to be acknowledged...</code> (esperando confirmação), depois <code>Acknowledged</code> (algum nó da malha recebeu) ou <code>Max Retransmission Reached</code> (ninguém respondeu).</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Abra a aba de mensagens (<code>Messages</code>).</li>
+            <li>Escolha o canal primário e escreva um texto curto.</li>
+            <li>O ícone ao lado da mensagem mostra o estado: nuvem com seta para cima (na fila do aplicativo), só a nuvem (na fila do rádio) e nuvem com visto (pelo menos um nó da malha confirmou).</li>
+          </ol>
+        </div>
+      </div>
+      <h4>Dicas para esta primeira mensagem</h4>
+      <ul>
+        <li>Escreva algo simples, como “Olá, malha! Teste de rádio.”, <strong>sem dados pessoais</strong>: o canal padrão é público.</li>
+        <li>“Confirmada” quer dizer que <em>algum</em> nó repetiu a mensagem. Não é prova de que uma pessoa específica leu. Para falar com uma pessoa, use a mensagem direta (<code>Direct Message</code>): a documentação oficial diz que ela é criptografada com uma chave que só quem envia e quem recebe consegue calcular.</li>
+        <li>Não apareceu ninguém? Vá ao <a href="#guia-problemas" data-vai="guias">checklist de problemas</a>.</li>
+      </ul>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/faq/" target="_blank" rel="noopener">FAQ</a>, <a href="https://meshtastic.org/docs/software/apple/user/getting-started/" target="_blank" rel="noopener">Apple: Getting Started</a> e <a href="https://meshtastic.org/docs/software/android/user/messages-and-channels/" target="_blank" rel="noopener">Android: Messages &amp; Channels</a>.</p>
+    </article>
+
+    <article id="guia-canais" class="guia-bloco">
+      <h3>8. Entrar no canal público</h3>
+      <p>Canal, no Meshtastic, é um grupo de mensagens com nome e chave. Não é a mesma coisa que o preset de rádio. O preset é igual para todos os canais do nó. Já o canal define com quem você conversa e se aquelas mensagens podem ir para a internet.</p>
+      <p>Cada rádio tem até oito canais, numerados de 0 a 7. O canal 0 é o <strong>PRIMARY</strong> (canal primário) e não pode ser desligado. Os demais começam como <code>DISABLED</code> e podem virar <code>SECONDARY</code>. Não deixe um canal desligado no meio de canais ativos: os canais em uso precisam ficar em sequência.</p>
+
+      <h4>O canal padrão (público e conhecido)</h4>
+      <p>Se o nome do canal primário ficar vazio, ele é o canal padrão. Na prática muita gente o conhece como <code>LongFast</code>, que é o exemplo usado na documentação oficial. A documentação de canais informa que a chave padrão deste canal é pública e conhecida: <code class="curto">AQ==</code>. Quem entra nesse canal consegue ler as mensagens dele. Não envie nada privado aí.</p>
+      <p><strong>Não renomeie o canal primário.</strong> Deixe-o no padrão até você se encontrar com a malha local. Só depois crie canais secundários para grupos específicos. Um aviso oficial importante: o nome do canal primário também influencia o slot de frequência, se o slot estiver em automático. Por isso, canais particulares ficam melhor como <code>SECONDARY</code>, para não tirar o rádio da frequência que o resto da região está usando.</p>
+
+      <h4>Canal público da Malha do Cerrado</h4>
+      <p>A ideia é ter um canal só para a comunidade, com um nome do tipo <code>CerradoMesh</code>, separado dos canais privados de cada pessoa. Esse canal ainda precisa ser criado e combinado. A chave pública, quando existir, entra neste guia e no QR Code da seção <a href="#guia-fale" data-vai="guias">Fale com a malha</a> (no fim deste manual). Até lá, o espaço do QR Code fica reservado, de propósito.</p>
+      <p>Quem quiser conversar também pela internet precisa do mesmo servidor MQTT e do mesmo tópico raiz, além de uplink e downlink nesse canal. Veja a seção de <a href="#guia-mqtt" data-vai="guias">MQTT</a>, inclusive o item com o selo “A confirmar”.</p>
+
+      <h4>Se você não encontrou ninguém</h4>
+      <p>Os dois aplicativos têm o recurso <code>Local Mesh Discovery</code> (descoberta de malha local), que escuta o ambiente em busca de malhas por perto. Ele está descrito na página oficial <a href="https://meshtastic.org/docs/getting-started/joining-your-local-mesh/" target="_blank" rel="noopener">Joining your local mesh</a>. Não confirmamos o caminho exato do menu: siga o que a página oficial indicar para a sua versão do aplicativo.</p>
+
+      <h4>Privacidade no canal público</h4>
+      <ul>
+        <li>Canal aberto quer dizer isso: todo mundo no canal lê tudo.</li>
+        <li>Para falar em particular com uma pessoa, envie uma mensagem direta (Direct Message) para o nó dela, em vez de escrever no canal.</li>
+        <li>Neste canal da malha, a posição deve ficar desligada. Na documentação oficial, o ajuste por canal é <code>position_precision</code>: o valor <code>0</code> significa que a localização nunca é enviada naquele canal.</li>
+        <li>Este guia não publica chave de canal privado, senha de rede, token nem coordenada de casa, trabalho ou rancho.</li>
+      </ul>
+
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No Android</h4>
+          <p>Os canais ficam em <code>Settings &gt; Channels</code>. Toque no canal para ver nome, chave, uplink, downlink e as demais opções.</p>
+        </div>
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <p>O editor de canais está em <code>Settings &gt; Radio Configuration &gt; Channels</code>, segundo a página de referência. A documentação do módulo MQTT também cita <code>Settings &gt; Channels &gt; Primary Channel</code>. O iPhone pode mostrar um QR Code na tela de compartilhar canal, quando o canal já existir.</p>
+        </div>
+      </div>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/configuration/radio/channels/" target="_blank" rel="noopener">Channel Configuration</a>, páginas MQTT do Android e do Apple, e o combinado deste projeto para um canal comunitário ainda a criar. Consultadas em 3 de dezembro de 2026.</p>
+    </article>
+
+    <article id="guia-mqtt" class="guia-bloco">
+      <h3>9. MQTT: ligar a malha à internet (opcional)</h3>
+
+      <h4>O que é o MQTT, em linguagem simples</h4>
+      <p>O MQTT é uma forma de o seu nó usar a internet como ponte. Um nó com acesso à internet publica as mensagens da malha num <strong>servidor</strong> (o “broker”) e também pode receber mensagens de outros nós distantes. Assim, duas malhas que não se enxergam por rádio podem conversar, desde que estejam no mesmo servidor e no mesmo tópico raiz.</p>
+      <div class="aviso">
+        <h4>Você não precisa de MQTT para começar</h4>
+        <p>O MQTT não substitui o rádio LoRa e não é obrigatório. <strong>Primeiro faça o rádio funcionar e envie a primeira mensagem só por LoRa.</strong> Só depois, se quiser, ligue o MQTT. Tudo o que sobe para um servidor público pode ser lido por muita gente: não envie dados pessoais, senhas ou a posição exata da sua casa.</p>
+      </div>
+
+      <h4>Duas opções de servidor</h4>
+      <div class="valor-lista opcoes">
+        <article class="valor destaque">
+          <h5>Opção A: servidor público do Meshtastic <span class="selo-ok">Recomendada</span></h5>
+          <p class="valor-dado"><code>mqtt.meshtastic.org</code></p>
+          <p><strong>Vantagens</strong></p>
+          <ul>
+            <li>Já existe e é gratuito, mantido pelo projeto.</li>
+            <li>Usuário e senha públicos, publicados na documentação oficial.</li>
+            <li>É o servidor padrão do firmware: se o campo ficar vazio, o rádio usa este.</li>
+            <li>Nada para instalar nem manter.</li>
+          </ul>
+          <p><strong>Cuidados</strong></p>
+          <ul>
+            <li>É público: qualquer pessoa inscrita no tópico pode receber o que sobe.</li>
+            <li>Tem regras de proteção do servidor (por exemplo, só alguns tipos de pacote são priorizados, e as posições aceitas no canal padrão são imprecisas).</li>
+            <li>Você depende do projeto: o serviço pode mudar as regras.</li>
+          </ul>
+        </article>
+        <article class="valor">
+          <h5>Opção B: servidor próprio da comunidade <span class="selo-confirmar">Ainda não existe</span></h5>
+          <p class="valor-dado">Endereço ainda não definido</p>
+          <p><strong>Vantagens</strong></p>
+          <ul>
+            <li>Controle: regras, usuários e tópicos definidos pela própria malha.</li>
+            <li>Só o tráfego do Brasil ou do Cerrado, sem misturar com outras regiões.</li>
+            <li>Dá para ter canais privados com chave própria.</li>
+          </ul>
+          <p><strong>Desvantagens</strong></p>
+          <ul>
+            <li>Alguém precisa manter, atualizar e pagar (hospedagem, tempo).</li>
+            <li>Se o servidor cair, a ponte cai. Segurança é responsabilidade de quem administra.</li>
+            <li>Distribuir usuário e senha aos membros dá trabalho.</li>
+            <li>Pode dividir a comunidade em duas redes.</li>
+            <li>A documentação oficial avisa: um servidor privado <strong>não</strong> deve usar a chave padrão do canal, e ele não aplica a regra de “zero salto” do servidor público, o que pode inundar a malha de tráfego.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h4>Nossa recomendação</h4>
+      <p>Para quem está começando: <strong>use o servidor público (Opção A)</strong>, com estas escolhas seguras:</p>
+      <ul>
+        <li><code>Encryption Enabled</code>: <strong>ligado</strong>.</li>
+        <li><code>Map Reporting</code>: <strong>desligado</strong>, a menos que você queira aparecer no mapa de propósito.</li>
+        <li>Posição: <strong>sem posição</strong> ou com a menor precisão possível (veja a seção de <a href="#guia-privacidade" data-vai="guias">privacidade</a>).</li>
+        <li>Uplink e downlink só no canal público da malha, nunca nos seus canais privados.</li>
+      </ul>
+      <p>Motivo: é gratuito, está documentado e não depende de ninguém da comunidade. O servidor próprio (Opção B) pode ser uma boa evolução depois, se a malha crescer e alguém assumir a manutenção. Esta é uma recomendação do manual, e a decisão final é da comunidade.</p>
+
+      <h4>Qual tópico raiz usar (Root Topic)</h4>
+      <p>O <strong>tópico raiz</strong> funciona como o “bairro” das mensagens no servidor. Dois nós só se encontram na ponte se o tópico for idêntico.</p>
+      <div class="valor-lista">
+        <article class="valor">
+          <h5>Padrão oficial</h5>
+          <p class="valor-dado"><code>msh/ANZ</code></p>
+          <p>Sem tópico definido, a documentação oficial diz que o padrão é <code>msh/REGIÃO</code>. Como a região é <code>ANZ</code>, vira <code>msh/ANZ</code>, um tópico compartilhado com a Austrália e a Nova Zelândia.</p>
+        </article>
+        <article class="valor destaque">
+          <h5>Combinado brasileiro</h5>
+          <p class="valor-dado"><code>msh/BR</code> <span class="selo-confirmar">A confirmar</span></p>
+          <p>Convenção da comunidade brasileira (a comunidade Mesh Brasil o cita em texto público de 2026). Não é padrão do firmware. Mantém o tráfego do Brasil junto.</p>
+        </article>
+      </div>
+      <p><strong>Recomendamos <code>msh/BR</code></strong> para quem é do Brasil, porque é a convenção que a comunidade brasileira passou a citar e evita misturar com o tópico da Austrália e da Nova Zelândia. Como fazer sem erro:</p>
+      <ol>
+        <li>Defina a <strong>região <code>ANZ</code> primeiro</strong>.</li>
+        <li>Depois, grave o tópico <code>msh/BR</code> de forma explícita.</li>
+        <li><strong>Leia o valor de volta</strong> no rádio. Em firmware de 2.7.12 a 2.8.0 existe um defeito que pode trocar o tópico por <code>msh/ANZ</code> depois de mudar a região (corrigido no 2.8.1 ou posterior).</li>
+      </ol>
+      <p class="nota"><strong>Não conseguimos verificar</strong> se o servidor público aceita e repassa o tópico <code>msh/BR</code> (a documentação oficial só descreve o padrão <code>msh/REGIÃO</code>). Por isso o selo “A confirmar”. Teste com um colega no mesmo tópico. Se não funcionar, volte para o padrão <code>msh/ANZ</code>.</p>
+
+<h4>Valores para o broker público</h4>
+      <div class="valor-lista">
+        <article class="valor">
+          <h5>Server Address / Address / MQTT Server</h5>
+          <p class="valor-dado"><code>mqtt.meshtastic.org</code></p>
+          <p>É o broker público oficial do projeto Meshtastic. Se o campo ficar vazio, o rádio usa este servidor padrão.</p>
+        </article>
+        <article class="valor">
+          <h5>Username</h5>
+          <p class="valor-dado"><code>meshdev</code></p>
+          <p>Usuário público publicado na documentação oficial. No servidor padrão, se você deixar em branco, o rádio também usa este valor.</p>
+        </article>
+        <article class="valor">
+          <h5>Password</h5>
+          <p class="valor-dado"><code>large4cats</code></p>
+          <p>Senha pública publicada na documentação oficial do servidor padrão. Não é senha de canal privado.</p>
+        </article>
+        <article class="valor">
+          <h5>Root Topic</h5>
+          <p class="valor-dado"><code>msh/BR</code> <span class="selo-confirmar">A confirmar</span></p>
+          <p>É o combinado da comunidade brasileira, não um padrão do firmware. O padrão oficial, ao definir a região <code>ANZ</code>, seria <code>msh/ANZ</code>. Veja o quadro “Qual tópico raiz usar” acima. Todos os nós da ponte precisam do mesmo tópico, letra por letra.</p>
+        </article>
+      </div>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/configuration/module/mqtt/" target="_blank" rel="noopener">MQTT Module Configuration</a>, <a href="https://meshtastic.org/docs/software/android/user/mqtt/" target="_blank" rel="noopener">MQTT no app Android</a> e <a href="https://meshtastic.org/docs/software/integrations/mqtt/" target="_blank" rel="noopener">MQTT Integrations</a>.</p>
+
+      <h4>Campos do módulo MQTT, um por um</h4>
+      <ul>
+        <li><strong>Enabled / MQTT Enabled:</strong> liga o módulo. Sem isso, o rádio não fala com o servidor.</li>
+        <li><strong>Server Address:</strong> o endereço do servidor. Veja os valores acima.</li>
+        <li><strong>Username e Password:</strong> no servidor público padrão, use os valores públicos acima, ou deixe em branco para o rádio aplicar o padrão oficial.</li>
+        <li><strong>Encryption Enabled:</strong> deixe ligado. Assim o servidor recebe o pacote ainda criptografado com a chave do canal e não lê o texto da mensagem. Só desligue se você tiver um servidor próprio e quiser que outro sistema leia as mensagens em texto aberto.</li>
+        <li><strong>JSON Enabled:</strong> a página de referência do módulo ainda cita esta opção. A página do aplicativo Apple informa que ela foi removida, porque o suporte a pacotes JSON foi descontinuado e retirado do firmware. Este guia não pede para ligar JSON. Se a opção ainda aparecer no seu aplicativo, deixe desligada, salvo se você souber que precisa dela para alguma integração.</li>
+        <li><strong>TLS Enabled:</strong> pede uma conexão segura com o servidor. Se o rádio entra na internet pelo próprio Wi-Fi e o TLS estiver desligado, a documentação do app Android diz que a conexão ao broker público vai em texto aberto na porta 1883. Por isso, no Wi-Fi do rádio, ligue o TLS. Se a conexão passa pelo aplicativo do celular (MQTT Client Proxy) rumo a <code>mqtt.meshtastic.org</code>, o app Android usa TLS na porta 8883 mesmo com esta chave desligada.</li>
+        <li><strong>Root Topic:</strong> o “bairro” das mensagens no servidor. Veja o quadro “Qual tópico raiz usar”.</li>
+        <li><strong>Client Proxy Enabled / MQTT Client Proxy / Proxy to Client:</strong> usa a internet do celular (ou do computador), em vez do Wi-Fi do rádio. É o caminho certo para placas sem Wi-Fi, ou quando você não quer configurar a rede no rádio.</li>
+        <li><strong>Map Reporting Enabled:</strong> se ligado, o nó envia de tempos em tempos um relatório de mapa <em>sem criptografia</em>, com nome, identificação, posição aproximada, modelo, papel e versão. Qualquer pessoa inscrita no servidor pode ler. Deixe desligado se você não quiser publicar a posição aproximada. No app Android, ligar esta opção abre um cartão de consentimento (“Consent to Share Unencrypted Node Data via MQTT”), e o envio só começa depois de “I agree.”</li>
+      </ul>
+
+      <h4>OK to MQTT (não fica dentro do módulo MQTT)</h4>
+      <p>O <strong>OK to MQTT</strong> é uma permissão do rádio para que as <em>suas</em> mensagens sejam reenviadas a servidores MQTT. Na documentação oficial ele aparece em LoRa, não na tela do módulo MQTT.</p>
+      <ul>
+        <li>No Android: <code>Settings &gt; LoRa</code>, no cartão <code>Advanced</code>. O nome do campo é <code>OK to MQTT</code>. O padrão é desligado.</li>
+        <li>No iPhone: a página de referência do LoRa indica <code>Settings &gt; Radio Configuration &gt; LoRa</code>.</li>
+      </ul>
+      <p>No broker público, um nó que faz a ponte só reenvia os pacotes dos vizinhos se o remetente tiver <code>OK to MQTT</code> ligado. O tráfego do próprio nó da ponte sobe de qualquer forma. Esta chave é um pedido educado, cumprido no firmware oficial, e não é uma trava criptográfica. Ela se aplica a canais com as chaves padrão do firmware; canais com chave própria ignoram esta configuração.</p>
+
+      <h4>Uplink e downlink: um ajuste por canal</h4>
+      <p>Ligar o módulo MQTT não basta. Em cada canal que você quiser colocar na ponte, é preciso ligar o envio (uplink), a recepção (downlink), ou os dois. Isso se configura no canal, não no módulo MQTT. Os dois começam desligados em todos os canais.</p>
+      <ul>
+        <li><strong>Uplink enabled / MQTT Uplink Enabled:</strong> mensagens desse canal sobem do rádio para o servidor.</li>
+        <li><strong>Downlink enabled / MQTT Downlink Enabled:</strong> mensagens desse canal descem do servidor para a malha local.</li>
+      </ul>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Abra o aplicativo Meshtastic e conecte o rádio.</li>
+            <li>Vá em <code>Settings &gt; Channels</code>.</li>
+            <li>Toque no canal (na documentação do módulo MQTT, o exemplo do canal padrão é <code>LongFast</code>).</li>
+            <li>Ligue <code>MQTT Uplink Enabled</code> e, se quiser também receber da internet, <code>MQTT Downlink Enabled</code>.</li>
+            <li>Salve. Conforme a tela, os botões oficiais citados são <code>Save</code> e <code>Send</code>.</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Abra o aplicativo Meshtastic e conecte o rádio.</li>
+            <li>A documentação do módulo MQTT indica: <code>Settings &gt; Channels &gt; Primary Channel</code>. A página de referência de canais também cita o editor em <code>Settings &gt; Radio Configuration &gt; Channels</code>. Use o caminho que aparecer no seu aplicativo, sem inventar outro menu.</li>
+            <li>Ligue <code>Uplink enabled</code> e, se quiser receber da internet, <code>Downlink enabled</code>.</li>
+            <li>Toque em <code>Save</code>.</li>
+          </ol>
+        </div>
+      </div>
+      <p>Só ligue uplink e downlink nos canais que realmente devem ir para a internet. Um canal privado da família, por exemplo, não precisa (e em geral não deve) subir para o servidor público.</p>
+
+      <h4>Duas formas de chegar à internet: proxy pelo celular ou Wi-Fi do rádio</h4>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>Proxy pelo celular (MQTT Client Proxy)</h4>
+          <p>O rádio usa a internet do telefone, enquanto o aplicativo estiver conectado. Serve para placas sem Wi-Fi e para quem não quer gravar a senha da rede no rádio.</p>
+          <ol>
+            <li>Ligue <code>MQTT Enabled</code> e também <code>MQTT Client Proxy</code> (no iPhone o nome oficial é <code>Proxy to Client</code>).</li>
+            <li>Não é preciso configurar a rede Wi-Fi do rádio neste modo.</li>
+            <li>Deixe o aplicativo aberto ou em segundo plano, com internet no celular. Sem o aplicativo conectado, a ponte para.</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>Wi-Fi (ou Ethernet) do próprio rádio</h4>
+          <p>O rádio entra na internet sozinho e pode fazer a ponte mesmo sem o celular. Só funciona em placas com Wi-Fi ou Ethernet. Placas nRF52 e RP2040, segundo a documentação, não têm a seção Network: use o proxy do celular.</p>
+          <ol>
+            <li>No Android e no iPhone, a documentação do módulo MQTT indica: <code>Settings &gt; Network</code>. Ligue <code>Wi-Fi enabled</code>, informe o nome da rede (SSID) e a senha, e salve (<code>Send</code> no Android, <code>Save</code> no iPhone).</li>
+            <li>Volte ao módulo MQTT, ligue o MQTT e deixe o <code>MQTT Client Proxy</code> desligado.</li>
+            <li>Ligue <code>TLS Enabled</code> para não conectar em texto aberto na porta 1883.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h4>Passo a passo para ligar o módulo MQTT</h4>
+      <div class="app-passos">
+        <div class="app-col">
+          <h4>No Android</h4>
+          <ol>
+            <li>Abra o aplicativo Meshtastic e conecte o rádio.</li>
+            <li>A documentação do próprio app indica: <code>Settings → Module configuration → MQTT</code>. A página de referência do módulo também cita o caminho <code>Settings &gt; MQTT</code>. Os dois textos são oficiais; no aplicativo atual, procure primeiro em <code>Settings → Module configuration → MQTT</code>.</li>
+            <li>Ligue <code>MQTT Enabled</code>.</li>
+            <li>Em <code>Address</code>, preencha <code>mqtt.meshtastic.org</code> (ou deixe vazio para o padrão oficial).</li>
+            <li>Em <code>Username</code> e <code>Password</code>, use <code>meshdev</code> e <code>large4cats</code>, ou deixe vazio no servidor padrão.</li>
+            <li>Em <code>Root Topic</code>, preencha <code>msh/BR</code> <span class="selo-confirmar">A confirmar</span>. Se existir o botão <code>Find topics near you</code> (ou equivalente), ele só escuta o servidor por um minuto e sugere tópicos. Nada vai para o rádio até você salvar.</li>
+            <li>Deixe <code>Encryption Enabled</code> ligado.</li>
+            <li>Escolha <code>MQTT Client Proxy</code> ou o Wi-Fi do rádio, como na seção anterior.</li>
+            <li>Deixe <code>Map Reporting</code> <strong>desligado</strong> (recomendado a iniciantes), a menos que você queira publicar a posição aproximada de propósito.</li>
+            <li>Salve. Em seguida configure uplink e downlink no canal, e avalie o <code>OK to MQTT</code> em <code>Settings &gt; LoRa</code> (Advanced).</li>
+          </ol>
+        </div>
+        <div class="app-col">
+          <h4>No iPhone</h4>
+          <ol>
+            <li>Abra o aplicativo Meshtastic e conecte o rádio.</li>
+            <li>A página do app Apple indica: <code>Settings → MQTT</code>. A página de referência do módulo também cita <code>Settings &gt; Module Configuration &gt; MQTT</code>. Use o caminho que aparecer no seu aplicativo.</li>
+            <li>Ligue <code>Enabled</code>.</li>
+            <li>Em <code>MQTT Server</code>, preencha <code>mqtt.meshtastic.org</code>.</li>
+            <li>Preencha <code>Username</code> e <code>Password</code> com os valores públicos listados acima, se a tela pedir.</li>
+            <li>Em <code>Root Topic</code>, preencha <code>msh/BR</code> <span class="selo-confirmar">A confirmar</span>. A função oficial <code>Find Topics</code> escuta o servidor por um minuto e sugere tópicos da sua região e de malhas da comunidade. Nada é gravado no rádio até você salvar.</li>
+            <li>Deixe <code>Encryption Enabled</code> ligado.</li>
+            <li>Se for usar a internet do iPhone, ligue <code>Proxy to Client</code>. Se for usar o Wi-Fi do rádio, configure <code>Settings &gt; Network</code> e ligue <code>TLS Enabled</code>.</li>
+            <li>Toque em <code>Save</code>. Depois configure uplink e downlink no canal e o <code>OK to MQTT</code> no LoRa.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h4>Como conferir se deu certo</h4>
+      <ul>
+        <li>No iPhone, a documentação descreve ícones de estado: <strong>Connected</strong> (ponte ativa, com uplink e downlink), <strong>Uplink Only</strong> (só publicando) e <strong>Disconnected</strong> (configurado, mas sem conexão com o servidor).</li>
+        <li>Peça para outra pessoa, no mesmo servidor e no mesmo tópico raiz, confirmar se o seu nó aparece ou se uma mensagem curta de teste no canal escolhido chegou. Não envie dados pessoais nesse teste.</li>
+        <li>Confira se uplink e downlink estão ligados no canal certo, se o tópico raiz é idêntico nos dois lados e se a região LoRa já foi definida. O buscador de tópicos do app Android exige região configurada.</li>
+        <li>Se você mudou a região com firmware entre 2.7.12 e 2.8.0, volte ao MQTT e confira o <code>Root Topic</code>: nessas versões existe um defeito que pode trocar um tópico personalizado que começa com <code>msh</code> pelo padrão da nova região. A correção está no firmware 2.8.1 ou posterior. Depois de gravar, leia de volta o valor no rádio.</li>
+      </ul>
+
+      <h4>Erros comuns</h4>
+      <ul>
+        <li><strong>Tópico diferente:</strong> a ponte só se encontra se o tópico raiz for exatamente o mesmo. No broker público, definir a região pode reescrever um tópico padrão para <code>msh/&lt;REGIÃO&gt;</code>. Por isso este manual manda definir a região primeiro, depois gravar o tópico raiz de forma explícita e, por fim, ler o valor de volta.</li>
+        <li><strong>MQTT ligado sem internet:</strong> a documentação do app Android pede para não ligar o MQTT num nó sem internet própria, a menos que o <code>MQTT Client Proxy</code> esteja ligado. Sem isso, o rádio empilha mensagens que não consegue enviar e gasta memória.</li>
+        <li><strong>OK to MQTT desligado:</strong> no broker público, os pacotes dos vizinhos não sobem até eles ligarem essa opção. O tráfego do seu próprio nó sobe do mesmo jeito.</li>
+        <li><strong>Canal sem uplink ou sem downlink:</strong> o módulo pode estar ligado e, ainda assim, aquele canal não atravessa a ponte.</li>
+        <li><strong>Encryption Enabled desligado no servidor público:</strong> o texto das mensagens pode ficar visível para quem estiver inscrito no tópico.</li>
+        <li><strong>TLS desligado no Wi-Fi do rádio:</strong> a conexão ao broker público vai em texto aberto na porta 1883.</li>
+      </ul>
+      <p class="nota">Fontes desta seção: <a href="https://meshtastic.org/docs/configuration/module/mqtt/" target="_blank" rel="noopener">meshtastic.org/docs/configuration/module/mqtt</a>, <a href="https://meshtastic.org/docs/software/android/user/mqtt/" target="_blank" rel="noopener">software/android/user/mqtt</a>, <a href="https://meshtastic.org/docs/software/apple/user/mqtt/" target="_blank" rel="noopener">software/apple/user/mqtt</a>, <a href="https://meshtastic.org/docs/software/integrations/mqtt/" target="_blank" rel="noopener">software/integrations/mqtt</a> e <a href="https://meshtastic.org/docs/configuration/radio/lora/" target="_blank" rel="noopener">configuration/radio/lora</a> (item OK to MQTT). Consultadas em 3 de dezembro de 2026.</p>
+    </article>
+
+    
+    <article id="guia-privacidade" class="guia-bloco">
+      <h3>10. Privacidade e segurança</h3>
+      <p>Rádio é diferente de WhatsApp: o que você transmite pelo ar pode ser ouvido por qualquer rádio dentro do alcance, e o que sobe para um servidor público pode ser lido por muita gente. Estas regras valem para todo mundo.</p>
+      <ol class="passos">
+        <li><strong>Canal aberto é público.</strong> O canal padrão tem uma chave conhecida por todos (<code class="curto">AQ==</code>). Quem está nele lê tudo. Não escreva senha, endereço, telefone, documento, rotina da família ou conversa particular.</li>
+        <li><strong>Posição é o dado mais sensível.</strong> Por padrão, se o seu rádio souber a posição (GPS da placa ou do celular), ela vai pelo canal primário a todos os nós ao alcance que usam o canal padrão. O aplicativo do iPhone avisa que o rádio não compartilha nada até você ligar, e que canais públicos só aceitam posição aproximada.</li>
+        <li><strong>Controle a precisão da posição por canal.</strong> No editor de canais há o ajuste <code>position_precision</code>. O valor <code>0</code> significa nunca enviar. Em canal público (sem chave ou com a chave padrão), o firmware limita a precisão a 15 bits.</li>
+      </ol>
+      <h4>O que cada precisão revela (tabela oficial)</h4>
+      <div class="valor-lista">
+        <article class="valor"><h5>10 bits</h5><p class="valor-dado">cerca de 23 km</p></article>
+        <article class="valor"><h5>13 bits</h5><p class="valor-dado">cerca de 2,9 km</p></article>
+        <article class="valor"><h5>14 bits</h5><p class="valor-dado">cerca de 1,5 km</p></article>
+        <article class="valor"><h5>16 bits</h5><p class="valor-dado">cerca de 364 m</p></article>
+        <article class="valor"><h5>19 bits</h5><p class="valor-dado">cerca de 45 m</p></article>
+      </div>
+      <p>Quanto menos bits, menos preciso. Para casa, o mais seguro é <code>0</code>. Se quiser aparecer na região, escolha precisão baixa.</p>
+      <ol class="passos" start="4">
+        <li><strong>MQTT e posição.</strong> A documentação oficial avisa que conectar um nó ao MQTT público pode publicar na internet a posição de todos os nós da sua malha. O servidor público filtra posições precisas no canal padrão (só deixa passar de 10 a 16 bits), mas não conte só com isso.</li>
+        <li><strong>Map Reporting desligado.</strong> Ele envia um relatório sem criptografia com nome, posição aproximada, modelo, papel e versão. Ligue somente se quiser aparecer no mapa de propósito.</li>
+        <li><strong>Mensagens diretas são mais reservadas.</strong> Elas usam uma chave que só quem envia e quem recebe consegue calcular. Os outros nós repassam, mas não leem.</li>
+        <li><strong>Canais privados: chave só com quem você confia.</strong> Nunca poste a chave de um canal privado, nem o QR Code dele, em lugar público (incluindo este site).</li>
+        <li><strong>Nome do nó sem dados pessoais.</strong> Ele aparece para todos.</li>
+        <li><strong>Segurança física.</strong> Bateria de lítio: carregue com carregador adequado e fora de superfícies inflamáveis. Antena em local alto: cuidado com fios de energia e raios. Nunca ligue sem antena.</li>
+        <li><strong>Emergência.</strong> LoRa não é serviço de emergência. Ligue 190, 192, 193 ou 199.</li>
+      </ol>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/configuration/tips/" target="_blank" rel="noopener">Configuration Tips</a>, <a href="https://meshtastic.org/docs/configuration/radio/channels/" target="_blank" rel="noopener">Channel Configuration</a>, <a href="https://meshtastic.org/docs/software/integrations/mqtt/" target="_blank" rel="noopener">MQTT Integrations</a>, <a href="https://meshtastic.org/blog/recent-public-mqtt-broker-changes/" target="_blank" rel="noopener">blog oficial sobre o servidor MQTT público</a>, <a href="https://meshtastic.org/docs/software/apple/user/getting-started/" target="_blank" rel="noopener">Apple: Getting Started</a>.</p>
+    </article>
+
+    <article id="guia-dicas" class="guia-bloco">
+      <h3>11. Antena e posição do rádio</h3>
+      <ul>
+        <li><strong>Antena:</strong> nunca ligue a placa sem antena. Transmitir sem carga pode danificar o rádio. Use antena na faixa correta da região combinada. Cabo fino e longo perde muito sinal em torno de 915 MHz: prefira cabo de baixa perda, o mais curto possível, ou deixe o rádio perto da antena.</li>
+        <li><strong>Altura:</strong> altura e linha de visada importam mais do que “subir a potência”. Janela, telhado ou um ponto alto ajudam bastante. Um nó baixo, atrás de morro ou dentro de um vale, ouve pouca gente mesmo com boa antena.</li>
+        <li><strong>Bateria:</strong> no nó fixo, desligar GPS e tela economiza energia. Meça o consumo real antes de dimensionar um sistema solar e deixe folga para dias nublados. Use controlador de carga adequado ao tipo de bateria. Para o dia a dia no celular, ignore a otimização de bateria do aplicativo, para ele não ser encerrado no meio de uma conexão ou de um proxy MQTT.</li>
+        <li><strong>Aparecer no mapa:</strong> um nó só entra nos mapas públicos se reportar posição a eles. Isso é opcional. No Meshtastic, uma forma oficial é o <code>Map Reporting</code> do módulo MQTT, que envia um relatório <em>sem criptografia</em>, com posição aproximada. Pense com calma, principalmente se o nó está em casa. Você também pode aparecer só para quem está na malha, pela posição enviada nos canais, e mesmo assim controlar a precisão (o valor <code>0</code> não envia localização naquele canal). Os mapas que este site consulta são públicos; a posição chega arredondada, cerca de 1 km.</li>
+        <li><strong>Mesmo “idioma” de rádio:</strong> região igual, preset igual e canal (nome e chave) igual. Se faltar um desses três, os nós não conversam, mesmo um ao lado do outro.</li>
+        <li><strong>Papel:</strong> <code>Client</code> no dia a dia. Router só em ponto alto, combinado com a comunidade.</li>
+        <li><strong>Não achei ninguém:</strong> confira antena e energia, região, preset, canal, firmware e aplicativo. Teste com um segundo rádio a poucos metros. Tente de uma janela ou de um ponto mais alto. Para pedir ajuda, informe a placa, as versões, a cidade, o que já tentou e um trecho do registro (log), sem colar chaves privadas.</li>
+      </ul>
+      <p>O guia <a href="#comece" data-vai="comece">Comece aqui</a> tem o caminho de montagem do zero. A <a href="#comunidade" data-vai="comunidade">comunidade</a> e o grupo no WhatsApp servem para combinar estes detalhes com quem é da sua região.</p>
+    </article>
+
+    <article id="guia-problemas" class="guia-bloco">
+      <h3>12. Não está funcionando? Checklist</h3>
+      <p>Siga na ordem. A maioria dos casos se resolve nos primeiros itens.</p>
+      <ol class="passos">
+        <li><strong>Antena encaixada e na faixa certa?</strong> Placa de 915 MHz com antena de 915 MHz.</li>
+        <li><strong>Rádio ligado e com energia?</strong> Teste com outro cabo (que transmita dados) ou outra fonte.</li>
+        <li><strong>Região <code>ANZ</code> nos dois rádios?</strong> Região diferente = rádios invisíveis um para o outro. Cuidado com <code>BR_902</code> e <code>UNSET</code>.</li>
+        <li><strong>Preset igual (<code>LONG_FAST</code>)?</strong></li>
+        <li><strong>Canal igual?</strong> Mesmo nome e mesma chave. Não renomeie o canal primário: o nome dele ajuda a definir a frequência.</li>
+        <li><strong>Aplicativo e firmware atuais?</strong> Versões muito diferentes podem se comportar diferente.</li>
+        <li><strong>Bluetooth:</strong> ligue e desligue no celular; veja se o rádio não está preso a outro celular; esqueça o rádio nos ajustes de Bluetooth e pareie de novo.</li>
+        <li><strong>Teste com um segundo rádio</strong> a poucos metros, antes de testar longe.</li>
+        <li><strong>Suba.</strong> Janela, varanda ou telhado. Obstáculos e relevo pesam mais que qualquer ajuste.</li>
+        <li><strong>Mudou configuração e ainda vê nós antigos?</strong> A lista de nós guarda quem já foi ouvido. Veja a hora do último sinal de cada um.</li>
+        <li><strong>Use o <code>Local Mesh Discovery</code></strong> (seção 8) para procurar malhas por perto.</li>
+        <li><strong>Mensagem não confirmada?</strong> Ninguém repetiu. Pode ser só falta de nós por perto.</li>
+        <li><strong>Peça ajuda</strong> à <a href="#comunidade" data-vai="comunidade">comunidade</a> informando: modelo da placa, versões do firmware e do aplicativo, cidade (sem endereço), o que já tentou. Nunca cole chaves privadas.</li>
+      </ol>
+      <p class="nota">Fontes: <a href="https://meshtastic.org/docs/getting-started/joining-your-local-mesh/" target="_blank" rel="noopener">Joining your local mesh</a>, <a href="https://meshtastic.org/docs/software/android/user/connections/" target="_blank" rel="noopener">Android: Connections</a>, <a href="https://meshtastic.org/docs/faq/" target="_blank" rel="noopener">FAQ</a>.</p>
+    </article>
+
+    <article id="guia-glossario" class="guia-bloco">
+      <h3>13. Glossário</h3>
+      <p class="nota">Não existe um glossário oficial em português. As definições abaixo foram escritas por nós, em palavras simples, a partir dos termos da documentação oficial.</p>
+      <dl class="glossario">
+        <dt>Nó</dt><dd>Cada rádio da malha, com a placa, a antena e o firmware.</dd>
+        <dt>Malha (mesh)</dt><dd>Rede em que cada nó repete as mensagens dos vizinhos.</dd>
+        <dt>LoRa</dt><dd>Tecnologia de rádio de baixo consumo e longo alcance.</dd>
+        <dt>Firmware</dt><dd>O programa que roda dentro da placa.</dd>
+        <dt>Flasher</dt><dd>A ferramenta que grava o firmware na placa.</dd>
+        <dt>Região</dt><dd>Faixa de frequência que o rádio usa. Aqui, <code>ANZ</code> (915 a 928 MHz).</dd>
+        <dt>Preset</dt><dd>Combinação pronta de alcance e velocidade. Aqui, <code>LONG_FAST</code>.</dd>
+        <dt>Canal</dt><dd>Grupo de conversa com nome e chave. Cada rádio tem até 8.</dd>
+        <dt>Canal primário</dt><dd>O canal 0, de uso padrão. Não renomeie.</dd>
+        <dt>Chave (PSK)</dt><dd>A “senha” do canal. Quem tem a chave lê as mensagens.</dd>
+        <dt>Papel (Role)</dt><dd>Como o nó se comporta: <code>CLIENT</code> no dia a dia.</dd>
+        <dt>Salto (hop)</dt><dd>Cada vez que um nó repete a mensagem. O padrão é 3.</dd>
+        <dt>Mensagem direta (DM)</dt><dd>Mensagem para um único nó, criptografada só para ele.</dd>
+        <dt>BLE / Bluetooth</dt><dd>A ligação entre o celular e o rádio.</dd>
+        <dt>Precisão da posição</dt><dd>Quanto a posição enviada é aproximada. <code>0</code> é nunca enviar.</dd>
+        <dt>MQTT</dt><dd>Forma de usar a internet como ponte entre malhas.</dd>
+        <dt>Servidor (broker)</dt><dd>O computador na internet que recebe e entrega as mensagens do MQTT.</dd>
+        <dt>Tópico raiz (Root Topic)</dt><dd>O “endereço-base” das mensagens no servidor.</dd>
+        <dt>Uplink / Downlink</dt><dd>Subir mensagens do rádio ao servidor / descer do servidor ao rádio, por canal.</dd>
+        <dt>Proxy do cliente</dt><dd>O rádio usa a internet do celular para falar com o servidor.</dd>
+        <dt>Map Reporting</dt><dd>Envio de um relatório de mapa, sem criptografia, com posição aproximada.</dd>
+        <dt>Anatel</dt><dd>Agência que regula frequências, potência e homologação de equipamentos no Brasil.</dd>
+      </dl>
+    </article>
+
+    <article id="guia-faq" class="guia-bloco">
+      <h3>14. Perguntas frequentes</h3>
+      <h4>Preciso de internet ou de plano de celular?</h4>
+      <p>Não para o rádio LoRa. Ele funciona sem internet nem sinal de celular. Só o MQTT precisa de internet.</p>
+      <h4>Qual o alcance?</h4>
+      <p>Depende de relevo, altura e obstáculos. Não prometemos distância. Subir a antena ajuda mais do que qualquer ajuste.</p>
+      <h4>Posso usar uma placa de 868 ou 433 MHz?</h4>
+      <p>Não é o recomendado para o Brasil: use 915 MHz, e confira as regras da Anatel.</p>
+      <h4>Qual é a diferença entre Meshtastic e MeshCore?</h4>
+      <p>São redes diferentes e não conversam entre si. Este manual é do Meshtastic.</p>
+      <h4>Minha mensagem não tem resposta. Quebrou?</h4>
+      <p>Provavelmente não. Pode simplesmente não haver nó ao alcance. Veja o <a href="#guia-problemas" data-vai="guias">checklist</a>.</p>
+      <h4>Depois de gravar o firmware, o Bluetooth não conecta</h4>
+      <p>Esqueça o rádio nos ajustes de Bluetooth do celular e pareie de novo. É uma proteção do sistema do celular.</p>
+      <h4>Devo ligar o MQTT?</h4>
+      <p>Só depois de funcionar por rádio. Veja a <a href="#guia-mqtt" data-vai="guias">seção de MQTT</a>.</p>
+      <h4>Posso mudar o nome do canal padrão?</h4>
+      <p>Não recomendamos. O nome do canal primário ajuda a definir a frequência. Crie canais secundários.</p>
+      <h4>Onde baixo o aplicativo?</h4>
+      <p>Em <a href="https://meshtastic.org/downloads/" target="_blank" rel="noopener">meshtastic.org/downloads</a>.</p>
+      <h4>Onde falo com a comunidade?</h4>
+      <p>Na aba <a href="#comunidade" data-vai="comunidade">Comunidade</a> deste site.</p>
+    </article>
+
+
+    <article id="guia-fale" class="guia-bloco">
+      <h3>15. Fale com a malha</h3>
+      <p>A Malha do Cerrado quer um canal público só para a comunidade, com um nome do tipo <code>CerradoMesh</code>. Ele não substitui o seu canal privado nem os canais particulares de ninguém. É um ponto de encontro: recados, dúvidas e coordenação da malha.</p>
+      <div class="aviso">
+        <h4>Este é um canal aberto</h4>
+        <p>Todo mundo que entrar no canal lê todas as mensagens. Não envie senha, chave, endereço, telefone ou conversa particular. Para falar só com uma pessoa, envie uma mensagem direta (Direct Message) para o nó dela.</p>
+        <p>Neste canal, a posição deve ficar desligada (<code>position_precision</code> em <code>0</code>), para ninguém ver onde ficam a sua casa ou o seu rádio móvel.</p>
+      </div>
+      <p>O canal ainda precisa ser criado no rádio e combinado com o grupo. Quando isso acontecer, este espaço recebe o nome final, a chave pública desse canal (somente a pública) e um QR Code para entrar. O tópico raiz do MQTT também entra depois da confirmação citada na seção de MQTT.</p>
+
+      <div class="qr-reserva" role="img" aria-label="Espaço reservado para o QR Code do canal público da malha">
+        <div class="qr-caixa" aria-hidden="true">
+          <span>QR</span>
+        </div>
+        <div>
+          <p class="qr-titulo">QR Code do canal CerradoMesh</p>
+          <p class="qr-status">Espaço reservado. O canal ainda não foi criado, então não há código para escanear.</p>
+          <p class="nota">Quando o canal existir, o código entra aqui. Até lá, não use um QR Code de outro canal particular e não publique chave privada neste site.</p>
+        </div>
+      </div>
+
+      <h4>Como entrar, quando o canal existir</h4>
+      <ol>
+        <li>Abra o aplicativo Meshtastic, com o rádio conectado.</li>
+        <li>No iPhone, a documentação descreve a tela de compartilhar canal, com QR Code e link. No Android, os canais ficam em <code>Settings &gt; Channels</code>; o aplicativo também permite entrar por QR Code quando este for publicado.</li>
+        <li>Confira o nome do canal e se a posição neste canal está desligada.</li>
+        <li>Se quiser participar também pela internet, use o mesmo servidor e o mesmo tópico raiz da seção de MQTT e ligue uplink e downlink só neste canal público, se isso tiver sido combinado.</li>
+      </ol>
+      <p>Enquanto o QR Code não existe, o caminho mais seguro é perguntar no <a href="#comunidade" data-vai="comunidade">grupo da comunidade</a> e esperar a publicação oficial neste guia.</p>
+    </article>
+
+    <p class="nota">Textos conferidos com a documentação oficial do Meshtastic (versão dos documentos 2.8, páginas consultadas em 3 de dezembro de 2026) e com o site ao vivo da Malha do Cerrado. Onde a documentação oficial do Android e a do iPhone usam caminhos de menu diferentes, os dois estão escritos neste guia.</p>
+
+    <p class="nota">Textos conferidos com a documentação oficial do Meshtastic (versão dos documentos 2.8, páginas consultadas em 3 de dezembro de 2026) e com o site ao vivo da Malha do Cerrado. Onde a documentação oficial do Android e a do iPhone usam caminhos de menu diferentes, os dois estão escritos neste manual. Os aplicativos mudam: se o seu menu for diferente, siga a documentação oficial.</p>
   </section>
 
   <section id="aba-sobre" class="aba guia">
@@ -357,6 +1061,6 @@
 </footer>
 <script src="vendor/leaflet.js"></script>
 <script src="data/cx.js"></script>
-<script src="app.js?v=d52ebf712d"></script>
+<script src="app.js?v=91c6a6d213"></script>
 </body>
 </html>

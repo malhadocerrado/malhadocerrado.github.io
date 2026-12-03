@@ -43,18 +43,44 @@ if(L.Canvas){var _upd=L.Canvas.prototype._updateCircle;
     this._drawnLayers[layer._leaflet_id]=layer;
     ctx.beginPath();ctx.rect(p.x-r,p.y-r,2*r,2*r);this._fillStroke(ctx,layer);};}
 
-// abas (cada aba tem um endereço: #inicio, #mapa, #novidades, #lacunas, #cidades, #online, #comece, #sobre, #comunidade, #contato)
-var ALIAS={guia:'comece',estados:'cidades',sugestoes:'contato'};
+// abas (cada aba tem um endereço: #inicio, #mapa, #novidades, #lacunas, #cidades, #online, #comece, #guias, #sobre, #comunidade, #contato)
+var ALIAS={guia:'comece',estados:'cidades',sugestoes:'contato',radio:'comece',manuais:'guias',manual:'guias'};
 var abas=document.querySelectorAll('.abas button');
-function abre(nome){nome=ALIAS[nome]||nome;if(!$('aba-'+nome))nome='inicio';
+function hashAtual(){
+  var h=(location.hash||'').replace(/^#/,'');
+  if(!h) return {aba:null,ancora:null};
+  var nome=ALIAS[h]||h;
+  if($('aba-'+nome)) return {aba:nome,ancora:null};
+  var alvo=document.getElementById(h);
+  if(alvo){
+    var sec=alvo.closest('.aba');
+    return {aba:sec?sec.id.replace(/^aba-/,''):'inicio',ancora:h};
+  }
+  return {aba:null,ancora:null};
+}
+function abre(nome,ancora){
+  nome=ALIAS[nome]||nome;if(!$('aba-'+nome))nome='inicio';
   abas.forEach(function(b){b.classList.toggle('ativa',b.dataset.aba===nome);});
   document.querySelectorAll('.aba').forEach(function(s){s.classList.toggle('ativa',s.id==='aba-'+nome);});
   if(nome==='mapa')setTimeout(function(){mapa.invalidateSize();},50);
   if(nome==='lacunas'){iniciaMapaLac();setTimeout(function(){if(mapaLac)mapaLac.invalidateSize();},50);}
-  if(history.replaceState)history.replaceState(null,'','#'+nome);
-  window.scrollTo(0,0);}
+  var dest=ancora||nome;
+  if(history.replaceState)history.replaceState(null,'','#'+dest);
+  if(ancora&&$(ancora)){setTimeout(function(){$(ancora).scrollIntoView({block:'start',behavior:'auto'});},30);}
+  else window.scrollTo(0,0);
+}
+function aplicarHash(){var r=hashAtual();if(r.aba)abre(r.aba,r.ancora);}
 abas.forEach(function(b){b.addEventListener('click',function(){abre(b.dataset.aba);});});
-document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-vai]');if(a){ev.preventDefault();abre(a.dataset.vai);}});
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('[data-vai]');
+  if(!a)return;
+  ev.preventDefault();
+  var tab=a.dataset.vai;
+  var ancora=(a.getAttribute('href')||'').replace(/^#/,'');
+  if(ancora&&ancora!==tab&&ancora!==(ALIAS[tab]||tab)&&document.getElementById(ancora))abre(tab,ancora);
+  else abre(tab);
+});
+window.addEventListener('hashchange',aplicarHash);
 
 // mapa principal: uma camada por rede, com liga/desliga
 var mapa=L.map('mapa-principal',{preferCanvas:true}).setView([-14.5,-52],4);
@@ -219,7 +245,7 @@ function estados(){var tb=document.querySelector('#tab-estados tbody');tb.textCo
 // textos de apoio do guia (dados reais)
 function regioes(){var c={};todos.filter(function(n){return n.t==='meshtastic'&&n.r;}).forEach(function(n){c[n.r]=(c[n.r]||0)+1;});
   var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
-  $('regiao-dados').textContent=ks.length?'Só para informação, sem recomendação: no mapa, os nós Meshtastic que informam a região aparecem assim: '+ks.map(function(k){return k+' ('+c[k]+')';}).join(', ')+'. Muitos nós não informam a região.':'';}
+  $('regiao-dados').textContent=ks.length?'Só para informação: no mapa, os nós Meshtastic que informam a região aparecem assim: '+ks.map(function(k){return k+' ('+c[k]+')';}).join(', ')+'. Muitos nós não informam a região.':'';}
 function freqmc(){var c={},t=0;todos.filter(function(n){return n.t==='meshcore'&&n.fr;}).forEach(function(n){c[n.fr]=(c[n.fr]||0)+1;t++;});
   var p=$('mc-dados');if(!t){p.textContent='';return;}
   var k=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,3).map(function(f){return c[f]+' em '+String(f).replace('.',',')+' MHz';});
@@ -366,12 +392,13 @@ $('f-busca').addEventListener('input',desenha);
 
 function carrega(url){return fetch(url+(url.indexOf('?')>=0?'&':'?')+'t='+Math.floor(Date.now()/60000)).then(function(r){if(!r.ok)throw new Error(url);return r.json();});}
 function opc(url){return carrega(url).catch(function(){return null;});}
-Promise.all([carrega('data/nos_meshtastic.json?v=e6673d16f4'),carrega('data/nos_meshcore.json?v=d7b61bb514').catch(function(){return {nos:[],disponivel:false};}),opc('data/lacunas.json?v=941bfbb108'),opc('data/novidades.json?v=4b2200aa08'),opc('data/comunidade.json?v=75e274a13f')])
+aplicarHash();
+Promise.all([carrega('data/nos_meshtastic.json?v=e6673d16f4'),carrega('data/nos_meshcore.json?v=d7b61bb514').catch(function(){return {nos:[],disponivel:false};}),opc('data/lacunas.json?v=92eb4b4919'),opc('data/novidades.json?v=dcde528c57'),opc('data/comunidade.json?v=75e274a13f')])
 .then(function(r){var a=r[0],b=r[1];lac=r[2];nov=r[3];zap=r[4];meta.mt=a.atualizado;meta.mc=b.atualizado;mcDisp=!!b.disponivel;
   todos=(a.nos||[]).concat(b.nos||[]);
   preencheUF($('f-uf'));preencheUF($('o-uf'));preencheUF($('ci-uf'));tudo();
   $('atualiza').textContent='Dados de '+dh(meta.mt)+'. A página confere de novo a cada visita.';
-  var h=(location.hash||'').replace('#','');if(h&&(document.getElementById('aba-'+h)||ALIAS[h]))abre(h);
+  aplicarHash();
   setInterval(function(){cartoes();desenha();online();inicio();},60000);
   iniciaPresenca();iniciaForm();})
 .catch(function(){$('atualiza').textContent='Não consegui carregar os dados agora. Tente de novo em instantes.';});

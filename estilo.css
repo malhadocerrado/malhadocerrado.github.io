@@ -163,3 +163,71 @@ label.chk.destaque{background:#fff;border:1px solid var(--bd);border-radius:8px;
 .pt.inativo{background:#dc2626}
 .pt.sem{background:#9ca3af}
 .eu-icon{display:flex;align-items:center;gap:6px}
+
+
+/* Guias: configurações, dicas e manuais (protótipo, tema claro) */
+.guia-indice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.guia-indice a{display:inline-block;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:8px 12px;text-decoration:none;color:var(--verde);font-weight:600;font-size:.9rem;line-height:1.3}
+.guia-indice a:hover,.guia-indice a:focus{background:#eef3ee;outline:2px solid var(--verde);outline-offset:2px}
+.guia-bloco{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 16px 16px;margin:0 0 16px}
+.guia-bloco h3{margin:1em 0 .4em;color:var(--verde)}
+.guia-bloco h4{margin:1.15em 0 .35em;color:var(--verde2);font-size:1.02rem}
+.guia .tabela-guia th,.guia .tabela-guia td{white-space:normal;vertical-align:top;word-break:break-word}
+.guia .tabela-guia{font-size:.86rem}
+.selo-confirmar{display:inline-block;margin:0 0 0 4px;padding:1px 7px;border-radius:999px;background:#fffbeb;border:1px solid #f59e0b;color:#92400e;font-size:.72rem;font-weight:700;letter-spacing:.02em;vertical-align:middle;line-height:1.4;white-space:nowrap}
+.app-passos{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.app-col{background:#f7faf7;border:1px solid var(--bd);border-radius:10px;padding:4px 14px 12px}
+.app-col h4{margin:.8em 0 .3em}
+.guia ol,.guia ul{padding-left:1.2em;margin:.4em 0 .8em}
+.guia li{margin:0 0 .4em;padding-left:.1em}
+.guia code{word-break:break-word}
+.qr-reserva{display:flex;gap:14px;align-items:flex-start;background:#f7faf7;border:2px dashed #9aa89d;border-radius:12px;padding:14px;margin:12px 0}
+.qr-caixa{flex:0 0 auto;width:120px;height:120px;border:2px dashed #5b665f;border-radius:8px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#e9eee9 0 25%,#fff 0 50%) 0 0/16px 16px;color:var(--mut);font-weight:800;letter-spacing:.08em}
+.qr-titulo{margin:0 0 4px;font-weight:700;color:var(--verde)}
+.qr-status{margin:0 0 6px}
+@media(min-width:800px){
+  .app-passos{grid-template-columns:1fr 1fr;align-items:stretch}
+}
+@media(max-width:600px){
+  .guia-bloco{padding:6px 12px 14px}
+  .qr-reserva{flex-direction:column;align-items:center;text-align:center}
+  .guia-indice a{flex:1 1 calc(50% - 8px);text-align:center}
+}
+
+.valor-lista{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
+.valor{background:#f7faf7;border:1px solid var(--bd);border-radius:10px;padding:10px 14px}
+.valor h5{margin:0 0 6px;color:var(--verde);font-size:.95rem;font-weight:700;line-height:1.4}
+.valor p{margin:0}
+.valor p + p{margin-top:6px}
+.valor-dado{font-size:1.02rem}
+.guia code{box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:break-spaces}
+@media(min-width:800px){
+  .valor-lista.duas,.valor-lista{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #guia-mqtt .valor-lista{grid-template-columns:1fr 1fr}
+}
+
+.guia code.curto{white-space:nowrap;display:inline-block}
+@media(min-width:1100px) and (max-width:1500px){
+  .abas button{padding:12px 10px;font-size:.92rem}
+}
+
+/* super manual (v2) */
+.selo-ok{display:inline-block;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;vertical-align:middle;white-space:nowrap}
+.resumo-passos{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--ouro);border-radius:10px;padding:4px 14px 8px;margin:14px 0}
+.resumo-passos h3{margin:.6em 0 .3em}
+.resumo-passos ol{margin:.2em 0;padding-left:1.3em}
+.resumo-passos li{margin:.25em 0}
+.guia ol.passos{padding-left:0;list-style:none;counter-reset:passo}
+.guia ol.passos>li{counter-increment:passo;position:relative;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px 10px 46px;margin:8px 0}
+.guia ol.passos>li::before{content:counter(passo);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--verde2);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.guia ol.passos[start="4"]{counter-reset:passo 3}
+.guia ul.lista-check{list-style:none;padding-left:0}
+.guia ul.lista-check>li{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin:8px 0}
+.valor.destaque{border-color:var(--verde2);border-width:2px}
+.valor ul{margin:.3em 0 .6em;padding-left:1.2em}
+.valor h5{overflow-wrap:anywhere}
+.guia dl.glossario{margin:8px 0;display:grid;grid-template-columns:1fr;gap:0}
+.guia dl.glossario dt{font-weight:700;color:var(--verde);margin-top:10px}
+.guia dl.glossario dd{margin:2px 0 0 0;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+@media(min-width:900px){.guia dl.glossario{grid-template-columns:220px 1fr}.guia dl.glossario dt{margin:0;padding:8px 0;border-bottom:1px solid var(--bd)}.guia dl.glossario dd{margin:0;padding:8px 0}}
+@media(min-width:900px){.valor-lista.opcoes{grid-template-columns:1fr 1fr}}
