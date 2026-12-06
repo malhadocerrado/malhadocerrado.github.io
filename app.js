@@ -393,7 +393,7 @@ $('f-busca').addEventListener('input',desenha);
 function carrega(url){return fetch(url+(url.indexOf('?')>=0?'&':'?')+'t='+Math.floor(Date.now()/60000)).then(function(r){if(!r.ok)throw new Error(url);return r.json();});}
 function opc(url){return carrega(url).catch(function(){return null;});}
 aplicarHash();
-Promise.all([carrega('data/nos_meshtastic.json?v=85dfc3a4b4'),carrega('data/nos_meshcore.json?v=b86f6893e6').catch(function(){return {nos:[],disponivel:false};}),opc('data/lacunas.json?v=fc183c435a'),opc('data/novidades.json?v=b66e0cf171'),opc('data/comunidade.json?v=75e274a13f')])
+Promise.all([carrega('data/nos_meshtastic.json?v=579977504f'),carrega('data/nos_meshcore.json?v=b86f6893e6').catch(function(){return {nos:[],disponivel:false};}),opc('data/lacunas.json?v=6bc961d297'),opc('data/novidades.json?v=560156207c'),opc('data/comunidade.json?v=75e274a13f')])
 .then(function(r){var a=r[0],b=r[1];lac=r[2];nov=r[3];zap=r[4];meta.mt=a.atualizado;meta.mc=b.atualizado;mcDisp=!!b.disponivel;
   todos=(a.nos||[]).concat(b.nos||[]);
   preencheUF($('f-uf'));preencheUF($('o-uf'));preencheUF($('ci-uf'));tudo();
